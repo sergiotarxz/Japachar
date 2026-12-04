@@ -12,6 +12,7 @@ use Moo;
 use Path::Tiny;
 use YAML::PP;
 use File::ShareDir;
+use File::pushd;
 use File::Basename qw/dirname basename/;
 use JapaChar::DB;
 use JapaChar::Characters;
@@ -79,10 +80,11 @@ sub root($self) {
 }
 
 sub _build__gresources_path($self) {
-    my $root       = $self->share;
-    my $gresources = $root->child('resources.gresource');
+    my $share       = $self->share;
+    my $pushd = pushd $share;
+    my $gresources = $share->child('resources.gresource');
     0 == system( 'which',                  'glib-compile-resources' )
-      && system( 'glib-compile-resources', $root->child('resources.xml') );
+      && system( 'glib-compile-resources', $share->child('resources.xml') );
     if ( !-e $gresources ) {
         {
             die 'No gresources';
