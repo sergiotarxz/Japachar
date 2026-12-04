@@ -11,6 +11,7 @@ use feature 'signatures';
 use Moo;
 use Path::Tiny;
 use YAML::PP;
+use File::ShareDir;
 use File::Basename qw/dirname basename/;
 use JapaChar::DB;
 use JapaChar::Characters;
@@ -68,13 +69,17 @@ sub android_package($self) {
     return $self->config->{android_package};
 }
 
+sub share($self) {
+    return path(File::ShareDir::dist_dir('JapaChar'));
+}
+
 sub root($self) {
     return path(__FILE__)->parent if $self->is_android;
     return path(__FILE__)->parent->parent->parent;
 }
 
 sub _build__gresources_path($self) {
-    my $root       = $self->root;
+    my $root       = $self->share;
     my $gresources = $root->child('resources.gresource');
     0 == system( 'which',                  'glib-compile-resources' )
       && system( 'glib-compile-resources', $root->child('resources.xml') );
@@ -109,7 +114,7 @@ sub get_width($self) {
 
 sub config($class) {
     my $ypp = YAML::PP->new;
-    $ypp->load_file( '' . $class->root->child('config.yml') );
+    $ypp->load_file( '' . $class->share->child('config.yml') );
 }
 
 sub present_dialog( $self, $dialog ) {
@@ -490,6 +495,7 @@ sub start($self) {
         $ENV{GSK_DEBUG} = 'full-redraw';
         $ENV{SQLITE_TMPDIR} = $tmpdir;
         $ENV{TMPDIR} = $tmpdir;
+        $ENV{XDG_CACHE_HOME} = $tmpdir;
     }
     my $const = AlgaGTK::Constants->new;
     my $app   = Adw::Application->new( 'me.sergiotarxz.JapaChar',

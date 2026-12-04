@@ -209,8 +209,8 @@ sub populate_words( $self, $parent_pid, $write ) {
             if ( $option_words_version < 2 ) {
                 say 'Populating Words database, please wait...';
                 my $schema = $self->install_schema->resultset('Word');
-                my $root   = $self->app->root;
-                open my $fh, '<', $root->child('JMdict_e.xml');
+                my $share   = $self->app->share;
+                open my $fh, '<', $share->child('JMdict_e.xml');
                 my @words;
                 my $word_index                          = 0;
                 my $representation_index                = 0;

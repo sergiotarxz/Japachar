@@ -56,7 +56,7 @@ sub _get_characters_of_type( $self, $type ) {
     my $current_file = path __FILE__;
     require JapaChar;
     my $array =
-      from_json( JapaChar->root->child("$type.json")
+      from_json( JapaChar->share->child("$type.json")
           ->slurp_utf8 );
     return $array;
 }

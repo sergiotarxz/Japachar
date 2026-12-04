@@ -1,5 +1,6 @@
 #!/usr/bin/env perl
 use Module::Build;
+use File::ShareDir;
 my $home = $ENV{HOME};
 
 my $build = Module::Build->new(
@@ -25,6 +26,7 @@ my $build = Module::Build->new(
         'Test::MockModule' => 0,
         'Test::Most'       => 0,
         'Test::MockObject' => 0,
-    }
+    },
+    share_dir => 'share',
 );
 $build->create_build_script;

@@ -15,8 +15,8 @@ use Data::Dumper;
 
 sub _font_dir($self) {
     require JapaChar;
-    my $root = JapaChar->root;
-    return $root->child('fonts');
+    my $share = JapaChar->share;
+    return $share->child('fonts');
 }
 
 sub set_current($self) {

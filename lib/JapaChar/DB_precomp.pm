@@ -44,7 +44,7 @@ sub is_android {
 }
 
 sub _db_path($class) {
-    my $home = JapaChar->root;
+    my $home = JapaChar->share;
     my $flatpak_config_dir = $ENV{XDG_CONFIG_HOME};
     my $db_path = '';
     {

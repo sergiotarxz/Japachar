@@ -125,9 +125,9 @@ sub populate_kanji( $self, $parent_pid, $write ) {
             }
             say 'Populating Kanji database, please wait...';
             my $schema = $self->_kanji_schema;
-            my $root   = $self->app->root;
+            my $share   = $self->app->share;
             my $dom =
-              Mojo::DOM->new( $root->child('kanjidic2.xml')->slurp_raw );
+              Mojo::DOM->new( $share->child('kanjidic2.xml')->slurp_raw );
             $dom->xml(1);
             my @characters;
             my $i = 0;
