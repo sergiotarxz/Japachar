@@ -24,3 +24,5 @@ WriteMakefile
   'PL_FILES' => {}
 )
 ;
+package MY;
+use File::ShareDir::Install qw(postamble);
