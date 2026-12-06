@@ -26,6 +26,12 @@
   </branding>
   <developer_name>sergiotarxz</developer_name>
   <releases>
+    <release date="2026-12-06"
+             version="v3.01">
+      <description>
+        <p>Migration to ShareDir reaching Flathub</p>
+      </description>
+    </release>
     <release date="2026-11-23"
              version="v2.14">
       <description>
